@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repair Request</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+      form { display: grid; gap: 0.9rem; }
+      label { font-weight: 600; }
+      input, textarea { width: 100%; padding: 0.55rem; box-sizing: border-box; }
+      button { width: fit-content; padding: 0.6rem 1rem; }
+      .flash { margin-bottom: 1rem; padding: 0.6rem; border-radius: 4px; }
+      .flash.success { background: #e9f8ef; border: 1px solid #96d9aa; }
+      .flash.error { background: #fdecec; border: 1px solid #f0b1b1; }
+    </style>
+  </head>
+  <body>
+    <h1>Submit a Repair Request</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" name="name" required />
+      </div>
+
+      <div>
+        <label for="company">Company</label>
+        <input id="company" name="company" required />
+      </div>
+
+      <div>
+        <label for="tool_type">Tool Type</label>
+        <input id="tool_type" name="tool_type" required />
+      </div>
+
+      <div>
+        <label for="issue_description">Issue Description</label>
+        <textarea id="issue_description" name="issue_description" rows="5" required></textarea>
+      </div>
+
+      <button type="submit">Submit Request</button>
+    </form>
+  </body>
+</html>
